@@ -1,18 +1,22 @@
-#!/bin/bash
-SCRIPT_DIR="$( cd -- "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
-VENV_DIR="$SCRIPT_DIR"/ste_env/bin/activate
-LOGFILE="$SCRIPT_DIR"/app.log
+#!/usr/bin/env bash
+
+SCRIPT_DIR="$(cd -- "$(dirname "$0")" && pwd -P)"
+VENV_DIR="$SCRIPT_DIR/ste_env"
+LOGFILE="$SCRIPT_DIR/app.log"
+
 echo "SCRIPT_DIR=$SCRIPT_DIR"
-echo "VENV_DIR=$SCRIPT_DIR"
+echo "VENV_DIR=$VENV_DIR"
 echo "LOGFILE=$LOGFILE"
 
-source $VENV_DIR
+cd "$SCRIPT_DIR" || exit 1
 
-rm "$LOGFILE" # todo: cyclic log, maybe?
+rm -f "$LOGFILE"
 
-return_42_to_enter_loop() { return 42; }
-return_42_to_enter_loop
-while  [ "$?" -eq "42" ]
-do
-    python3 "$SCRIPT_DIR"/app.py
+while true; do
+    "$VENV_DIR/bin/python" "$SCRIPT_DIR/app.py"
+    EXIT_CODE=$?
+
+    if [ "$EXIT_CODE" -ne 42 ]; then
+        exit "$EXIT_CODE"
+    fi
 done

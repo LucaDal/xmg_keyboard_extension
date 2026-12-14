@@ -1,6 +1,6 @@
-**/__pycache__/
-*.pyc
+ste_env/
 app.log
-settings.ini
-system_tray_extensions.desktop
 state.json
+system_tray_extensions.desktop
+__pycache__/
+*.pyc

@@ -1,7 +1,7 @@
 pyqt5
 numpy
 pillow
-ite8291r3_ctl
+ite8291r3-ctl==0.3
 opencv-python
 mss
 gobject
